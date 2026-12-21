@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/digital-clock.css" />
+    <link rel="stylesheet" href="./css/password-generator.css" />
+    <link rel="stylesheet" href="./css/links.css" />
+    <link rel="stylesheet" href="./css/weather.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body class="page">
+    <nav class="nav">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a
+            class="nav__link nav__link--active"
+            href="./index.html"
+            aria-label="Inicio"
+            aria-current="page"
+          >
+            <img class="nav__icon" src="./assets/img/home.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a class="nav__link" href="./digital-clock.html" aria-label="Reloj">
+            <img class="nav__icon" src="./assets/img/clock.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a class="nav__link" href="./links.html" aria-label="Links">
+            <img class="nav__icon" src="./assets/img/link.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link"
+            href="./password-generator.html"
+            aria-label="Generador de contraseñas"
+          >
+            <img class="nav__icon" src="./assets/img/password.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a class="nav__link" href="./weather.html" aria-label="El tiempo">
+            <img class="nav__icon" src="./assets/img/weather.svg" alt="" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="dashboard">
+      <h1 class="dashboard__title">Dashboard</h1>
+
+      <section class="widget clock">
+        <p class="clock__time" id="time">00:00:00</p>
+        <p class="clock__date" id="date">00/00/0000</p>
+        <p class="clock__phrase" id="phrase"></p>
+      </section>
+
+      <section class="widget weather">
+        <h2 class="weather__location" id="weather-location">
+          Cargando el tiempo…
+        </h2>
+        <p class="weather__condition" id="weather-condition"></p>
+
+        <div class="weather__current">
+          <img class="weather__icon" id="weather-icon" src="" alt="" />
+          <p class="weather__temp" id="weather-temp"></p>
+        </div>
+
+        <ul class="weather__details">
+          <li class="weather__detail">
+            Precipitaciones: <span id="weather-precip"></span>
+          </li>
+          <li class="weather__detail">
+            Humedad: <span id="weather-humidity"></span>
+          </li>
+          <li class="weather__detail">
+            Viento: <span id="weather-wind"></span>
+          </li>
+        </ul>
+
+        <h3 class="weather__subtitle">Previsión por horas</h3>
+        <ul class="weather__forecast" id="weather-forecast"></ul>
+
+        <p class="weather__error" id="weather-error"></p>
+      </section>
+
+      <section class="widget links">
+        <h2 class="links__title">Tus links de interés</h2>
+
+        <form class="links__form" id="links-form" novalidate>
+          <label class="links__label" for="link-name">Nombre del link</label>
+          <input
+            class="links__input"
+            type="text"
+            id="link-name"
+            placeholder="Ej: The Bridge"
+          />
+          <label class="links__label" for="link-url">URL</label>
+          <input
+            class="links__input"
+            type="url"
+            id="link-url"
+            placeholder="https://..."
+          />
+          <button class="links__button" type="submit">Añadir link</button>
+        </form>
+
+        <p class="links__error" id="links-error"></p>
+
+        <ul class="links__list" id="links-list"></ul>
+      </section>
+
+      <section class="widget password">
+        <h2 class="password__title">Genera tu contraseña</h2>
+
+        <form class="password__form" id="password-form" novalidate>
+          <label class="password__label" for="password-length"
+            >Longitud (entre 12 y 50 caracteres)</label
+          >
+          <input
+            class="password__input"
+            type="number"
+            id="password-length"
+            min="12"
+            max="50"
+            value="12"
+          />
+          <button class="password__button" type="submit">
+            Generar contraseña
+          </button>
+        </form>
+
+        <p class="password__error" id="password-error"></p>
+
+        <p class="password__result-label">Tu contraseña es:</p>
+        <p class="password__result" id="password-result"></p>
+      </section>
+    </main>
+
+    <script src="./js/background.js"></script>
+    <script src="./js/digital-clock.js"></script>
+    <script src="./js/password-generator.js"></script>
+    <script src="./js/links.js"></script>
+    <script src="./js/weather.js"></script>
+  </body>
+</html>

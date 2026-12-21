@@ -1,0 +1,39 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+}
+
+.dashboard__title {
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.dashboard .widget {
+  width: 100%;
+}
+
+.dashboard .clock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .dashboard__title {
+    grid-column: 1 / -1;
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .dashboard {
+    width: 70rem;
+  }
+}

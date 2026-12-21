@@ -1,7 +1,7 @@
 // Elementos del HTML que vamos a usar
-const form = document.getElementById('password-form');
+const passwordForm = document.getElementById('password-form');
 const lengthInput = document.getElementById('password-length');
-const errorEl = document.getElementById('password-error');
+const passwordErrorEl = document.getElementById('password-error');
 const resultEl = document.getElementById('password-result');
 
 const UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -35,7 +35,7 @@ const generatePassword = (length) => {
 };
 
 // Se ejecuta al enviar el formulario, valida la longitud y muestra la contraseña o el error
-form.addEventListener('submit', (event) => {
+passwordForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
   // value siempre es texto: Number() lo convierte y devuelve NaN si no es un número
@@ -43,11 +43,11 @@ form.addEventListener('submit', (event) => {
 
   // isInteger descarta los textos (NaN) y los decimales. El campo vacío se convierte en 0 y lo frena length < 12
   if (!Number.isInteger(length) || length < 12 || length > 50) {
-    errorEl.textContent = 'La longitud debe ser un número entre 12 y 50';
+    passwordErrorEl.textContent = 'La longitud debe ser un número entre 12 y 50';
     resultEl.textContent = ''; // vaciamos resultado
     return;
   }
 
-  errorEl.textContent = ''; // Se borra el error
+  passwordErrorEl.textContent = ''; // Se borra el error
   resultEl.textContent = generatePassword(length); // Mostramos contraseña
 });

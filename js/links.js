@@ -1,8 +1,8 @@
 // Elementos del HTML que vamos a usar
-const form = document.getElementById('links-form');
+const linksForm = document.getElementById('links-form');
 const nameInput = document.getElementById('link-name');
 const urlInput = document.getElementById('link-url');
-const errorEl = document.getElementById('links-error');
+const linksErrorEl = document.getElementById('links-error');
 const listEl = document.getElementById('links-list');
 
 // Array con los links para guardar en localStorage
@@ -66,32 +66,32 @@ const isValidUrl = (url) => {
 };
 
 // Validación y ejecución del formulario
-form.addEventListener('submit', (event) => {
+linksForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
   const url = urlInput.value.trim(); // Borra espacios vacíos
   const name = nameInput.value.trim(); // Borra espacios vacíos
   if (name === '') {
-    errorEl.textContent = 'Escribe un nombre para el link';
+    linksErrorEl.textContent = 'Escribe un nombre para el link';
     return;
   }
 
   if (url === '') {
-    errorEl.textContent = 'Escribe la URL del link';
+    linksErrorEl.textContent = 'Escribe la URL del link';
     return;
   }
 
   if (!isValidUrl(url)) {
-    errorEl.textContent =
+    linksErrorEl.textContent =
       'Escribe una URL válida que empiece por https:// (ej: https://google.com)';
     return;
   }
 
-  errorEl.textContent = ''; // Borra mensaje de error
+  linksErrorEl.textContent = ''; // Borra mensaje de error
   links.push({ name, url }); // Añade el link al array
   saveLinks(); // guarda
   renderLinks(); // pinta
-  form.reset(); // resetea formulario
+  linksForm.reset(); // resetea formulario
   nameInput.focus(); //pone cursor en el nombre
 });
 
