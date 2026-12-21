@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El tiempo</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/weather.css" />
+  </head>
+  <body class="page">
+    <nav class="nav">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a class="nav__link" href="./index.html" aria-label="Inicio">
+            <img class="nav__icon" src="./assets/img/home.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a class="nav__link" href="./digital-clock.html" aria-label="Reloj">
+            <img class="nav__icon" src="./assets/img/clock.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a class="nav__link" href="./links.html" aria-label="Links">
+            <img class="nav__icon" src="./assets/img/link.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link"
+            href="./password-generator.html"
+            aria-label="Generador de contraseñas"
+          >
+            <img class="nav__icon" src="./assets/img/password.svg" alt="" />
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link nav__link--active"
+            href="./weather.html"
+            aria-label="El tiempo"
+            aria-current="page"
+          >
+            <img class="nav__icon" src="./assets/img/weather.svg" alt="" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="widget weather">
+      <h1 class="weather__location" id="weather-location">Cargando el tiempo…</h1>
+      <p class="weather__condition" id="weather-condition"></p>
+
+      <div class="weather__current">
+        <img class="weather__icon" id="weather-icon" src="" alt="" />
+        <p class="weather__temp" id="weather-temp"></p>
+      </div>
+
+      <ul class="weather__details">
+        <li class="weather__detail">
+          Precipitaciones: <span id="weather-precip"></span>
+        </li>
+        <li class="weather__detail">
+          Humedad: <span id="weather-humidity"></span>
+        </li>
+        <li class="weather__detail">
+          Viento: <span id="weather-wind"></span>
+        </li>
+      </ul>
+
+      <h2 class="weather__subtitle">Previsión por horas</h2>
+      <ul class="weather__forecast" id="weather-forecast"></ul>
+
+      <p class="weather__error" id="weather-error"></p>
+    </main>
+
+    <script src="./js/background.js"></script>
+    <script src="./js/weather.js"></script>
+  </body>
+</html>
