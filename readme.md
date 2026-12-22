@@ -6,6 +6,8 @@ Es el primer Project Break del bootcamp Full Stack de The Bridge. Vengo de maque
 
 **Ver la web:** https://ariasimage.github.io/project-break-dashboard/
 
+![Captura del dashboard: reloj, el tiempo en Madrid, links guardados y generador de contraseñas](./assets/img/captura.webp)
+
 ## Qué incluye
 
 | Parte | Qué hace |
