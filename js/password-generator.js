@@ -17,21 +17,35 @@ const getRandomCharacter = (characters) => {
   return characters[index];
 };
 
-// Recibe la longitud y devuelve una contraseña con al menos uno de cada
+// Devuelve true si la contraseña tiene al menos un carácter del grupo que recibe
+const containsAny = (password, characters) => {
+  for (let i = 0; i < password.length; i++) {
+    if (characters.includes(password[i])) {
+      return true;
+    }
+  }
+  return false;
+};
+
+// Recibe la longitud y devuelve una contraseña con al menos uno de cada tipo
 const generatePassword = (length) => {
-  const chars = [
-    getRandomCharacter(UPPERCASE),
-    getRandomCharacter(LOWERCASE),
-    getRandomCharacter(NUMBERS),
-    getRandomCharacter(SYMBOLS),
-  ];
-  // Rellena el resto de la contraseña con caracteres de cualquier tipo
-  for (let i = chars.length; i < length; i++) {
-    chars.push(getRandomCharacter(ALL_CHARACTERS));
+  // Todos los caracteres se eligen al azar, así que no hay ningún patrón fijo
+  let password = '';
+  for (let i = 0; i < length; i++) {
+    password += getRandomCharacter(ALL_CHARACTERS);
   }
 
-  // Une el array en un solo texto
-  return chars.join('');
+  // Si le falta algún tipo, se genera otra contraseña nueva (la función se llama a sí misma)
+  if (
+    !containsAny(password, UPPERCASE) ||
+    !containsAny(password, LOWERCASE) ||
+    !containsAny(password, NUMBERS) ||
+    !containsAny(password, SYMBOLS)
+  ) {
+    return generatePassword(length);
+  }
+
+  return password;
 };
 
 // Se ejecuta al enviar el formulario, valida la longitud y muestra la contraseña o el error
@@ -43,7 +57,8 @@ passwordForm.addEventListener('submit', (event) => {
 
   // isInteger descarta los textos (NaN) y los decimales. El campo vacío se convierte en 0 y lo frena length < 12
   if (!Number.isInteger(length) || length < 12 || length > 50) {
-    passwordErrorEl.textContent = 'La longitud debe ser un número entre 12 y 50';
+    passwordErrorEl.textContent =
+      'La longitud debe ser un número entre 12 y 50';
     resultEl.textContent = ''; // vaciamos resultado
     return;
   }
